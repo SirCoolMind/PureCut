@@ -152,7 +152,7 @@ const {
 })
 
 const { backgroundUrl, compositeUrl, setBackgroundFile, clearBackground } = useCustomBackground({ resultBlob })
-const { batch, runBatch, cancelBatch, closeBatch, downloadZip } =
+const { batch, canShareFiles, runBatch, cancelBatch, closeBatch, downloadZip, downloadItem, shareAll } =
   useBatch({ selectedModel, selectedDevice, currentModelMeta, ttaFlipFusion, cachedModels, tuning })
 
 const {
@@ -527,7 +527,7 @@ onUnmounted(() => {
       @confirm="confirmModelRerun"
     />
 
-    <BatchPanel :batch="batch" :current-model-meta="currentModelMeta" @close="closeBatch" @cancel="cancelBatch" @download="downloadZip" />
+    <BatchPanel :batch="batch" :current-model-meta="currentModelMeta" :can-share="canShareFiles" @close="closeBatch" @cancel="cancelBatch" @download="downloadZip" @download-item="downloadItem" @share="shareAll" />
 
     <ReplaceImagePrompt
       :show="showReplaceImagePrompt"

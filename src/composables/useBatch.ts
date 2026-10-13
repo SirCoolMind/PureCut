@@ -10,6 +10,12 @@
  *
  * The ZIP is built once the queue drains (or is cancelled) from the cutouts that
  * succeeded; failed files are listed with their error instead of aborting the run.
+ *
+ * Every item also keeps its own preview: the original while it waits, then the
+ * cutout the moment it finishes, so the panel doubles as the results gallery.
+ * Each cutout can be downloaded on its own, and `shareAll` hands every PNG to
+ * the system share sheet - the way to "save all" on a phone, where a ZIP is a
+ * dead end. All object URLs are revoked when the panel closes.
  */
 
 import { reactive } from 'vue'
@@ -24,6 +30,12 @@ interface BatchItem {
   name: string
   status: BatchStatus
   error?: string
+  /** Object URL of the source photo, shown until the cutout exists. */
+  sourceUrl: string
+  /** Object URL of the finished cutout PNG. */
+  resultUrl?: string
+  /** File name the cutout downloads and zips under. */
+  resultName: string
 }
 
 interface BatchDeps {
@@ -62,6 +74,15 @@ export function useBatch({ selectedModel, selectedDevice, currentModelMeta, ttaF
     zipName: ''
   })
 
+  /** Cutout blobs by item index; kept outside reactivity (they are only read back). */
+  let resultBlobs: (Blob | null)[] = []
+
+  /** Whether this browser can share image files (phones, some desktops). */
+  const canShareFiles =
+    typeof navigator !== 'undefined' &&
+    typeof navigator.canShare === 'function' &&
+    navigator.canShare({ files: [new File([new Uint8Array(1)], 'probe.png', { type: 'image/png' })] })
+
   async function processOne(file: File) {
     const bitmap = await createImageBitmap(file)
     try {
@@ -93,12 +114,18 @@ export function useBatch({ selectedModel, selectedDevice, currentModelMeta, ttaF
     if (!images.length || batch.running) return
     closeBatch()
 
-    batch.items = images.map((f) => ({ name: f.name || 'image', status: 'queued' }))
+    const names = uniqueNames(images.map((f) => cutoutName(f.name)))
+    batch.items = images.map((f, i) => ({
+      name: f.name || 'image',
+      status: 'queued',
+      sourceUrl: URL.createObjectURL(f),
+      resultName: names[i]
+    }))
+    resultBlobs = images.map(() => null)
     batch.open = true
     batch.running = true
     batch.cancelRequested = false
 
-    const names = uniqueNames(images.map((f) => cutoutName(f.name)))
     const entries: { name: string; data: Uint8Array }[] = []
 
     for (let i = 0; i < images.length; i++) {
@@ -112,6 +139,8 @@ export function useBatch({ selectedModel, selectedDevice, currentModelMeta, ttaF
       try {
         const png = await processOne(images[i])
         entries.push({ name: names[i], data: new Uint8Array(await png.arrayBuffer()) })
+        resultBlobs[i] = png
+        item.resultUrl = URL.createObjectURL(png)
         item.status = 'done'
       } catch (err: any) {
         console.error(`[PureCut] Batch item failed: ${item.name}`, err)
@@ -140,6 +169,30 @@ export function useBatch({ selectedModel, selectedDevice, currentModelMeta, ttaF
     a.click()
   }
 
+  /** Download one finished cutout. */
+  function downloadItem(index: number) {
+    const item = batch.items[index]
+    if (!item?.resultUrl) return
+    const a = document.createElement('a')
+    a.href = item.resultUrl
+    a.download = item.resultName
+    a.click()
+  }
+
+  /** Hand every finished cutout to the system share sheet ("Save N images" on iOS). */
+  async function shareAll() {
+    const files = batch.items
+      .map((item, i) => (resultBlobs[i] ? new File([resultBlobs[i]!], item.resultName, { type: 'image/png' }) : null))
+      .filter((f): f is File => !!f)
+    if (!files.length) return
+    try {
+      await navigator.share({ files })
+    } catch (err: any) {
+      // Dismissing the sheet rejects with AbortError; that is not a failure.
+      if (err?.name !== 'AbortError') console.error('[PureCut] Share failed:', err)
+    }
+  }
+
   /** Stop after the image in flight; what finished so far still goes into the ZIP. */
   function cancelBatch() {
     batch.cancelRequested = true
@@ -148,10 +201,15 @@ export function useBatch({ selectedModel, selectedDevice, currentModelMeta, ttaF
   function closeBatch() {
     if (batch.running) return
     if (batch.zipUrl) URL.revokeObjectURL(batch.zipUrl)
+    for (const item of batch.items) {
+      URL.revokeObjectURL(item.sourceUrl)
+      if (item.resultUrl) URL.revokeObjectURL(item.resultUrl)
+    }
     batch.zipUrl = null
     batch.open = false
     batch.items = []
+    resultBlobs = []
   }
 
-  return { batch, runBatch, cancelBatch, closeBatch, downloadZip }
+  return { batch, canShareFiles, runBatch, cancelBatch, closeBatch, downloadZip, downloadItem, shareAll }
 }
