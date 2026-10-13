@@ -176,12 +176,12 @@ function downloadCutout(modelKey) {
     <div class="showcase-header">
       <div class="header-left">
         <button class="btn-back" @click="emit('back')">
-          <ArrowLeft :size="16" />
+          <ArrowLeft :size="13" />
           <span>Back to PureCut Studio</span>
         </button>
         <div class="header-divider"></div>
         <div class="showcase-title-box">
-          <h2><Sparkles :size="14" /> Model Showcase</h2>
+          <h2><Sparkles :size="13" /> Model Showcase</h2>
         </div>
       </div>
 
@@ -235,7 +235,7 @@ function downloadCutout(modelKey) {
 
       <section class="model-section" aria-labelledby="model-heading">
         <div class="section-heading model-heading-row">
-          <div>
+          <div class="section-heading">
             <p class="section-kicker">Choose a cutout model</p>
             <h3 id="model-heading">Model</h3>
           </div>
@@ -306,14 +306,21 @@ function downloadCutout(modelKey) {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* Header */
+/* Header: deliberately the studio navbar's twin (Navbar.vue): same
+   --navbar-height, gutter, translucent surface and segmented controls, so moving
+   between the studio and the showcase never changes the top bar at any UI size. */
 .showcase-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1.5rem;
-  background: #0d1322;
-  border-bottom: 1px solid #1e293b;
+  gap: 12px;
+  height: var(--navbar-height, 48px);
+  min-height: var(--navbar-height, 48px);
+  flex-shrink: 0;
+  padding: 0 18px;
+  background: rgba(8, 12, 20, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -322,87 +329,110 @@ function downloadCutout(modelKey) {
 .header-left {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 12px;
+  min-width: 0;
 }
 
 .btn-back {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: #1e293b;
-  color: #e2e8f0;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.82rem;
-  font-weight: 500;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-back:hover {
-  background: #334155;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.14);
   color: #fff;
-  border-color: #475569;
 }
 
 .header-divider {
   width: 1px;
-  height: 24px;
-  background: #1e293b;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .showcase-title-box {
   display: flex;
+  min-width: 0;
 }
 
 .showcase-title-box h2 {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 1.05rem;
-  font-weight: 600;
+  gap: 6px;
   margin: 0;
-  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.showcase-title-box h2 :deep(svg) {
+  color: #a5b4fc;
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 8px;
 }
 
 .backdrop-picker {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  background: #131d31;
-  padding: 0.25rem 0.4rem;
+  gap: 2px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
-  border: 1px solid #1e293b;
 }
 
 .picker-label {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  padding-left: 0.3rem;
+  padding: 0 6px 0 8px;
+  font-size: 11px;
+  color: #64748b;
 }
 
 .btn-bg-choice {
   background: transparent;
   border: none;
   color: #94a3b8;
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 0.25rem 0.6rem;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
   border-radius: 6px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-bg-choice:hover {
+  color: #e2e8f0;
 }
 
 .btn-bg-choice.active {
-  background: #3b82f6;
+  background: #6366f1;
   color: #fff;
+}
+
+.btn-back:focus-visible,
+.btn-bg-choice:focus-visible,
+.exhibit-toggle button:focus-visible,
+.model-scroll-actions button:focus-visible,
+.model-nav-btn:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
 }
 
 /* Content Container */
@@ -410,10 +440,10 @@ function downloadCutout(modelKey) {
   max-width: 1440px;
   width: 100%;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 20px 24px 32px;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 22px;
 }
 
 .exhibit-section,
@@ -421,12 +451,12 @@ function downloadCutout(modelKey) {
 .comparison-section {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 10px;
 }
 
 .comparison-section {
-  padding-top: 1.5rem;
-  border-top: 1px solid #263247;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .section-heading {
@@ -491,11 +521,12 @@ function downloadCutout(modelKey) {
 
 .exhibit-toggle button.active {
   color: #fff;
-  background: #2563eb;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  background: #6366f1;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.32);
 }
 
 .model-heading-row {
+  align-items: center;
   justify-content: space-between;
 }
 
@@ -517,30 +548,45 @@ function downloadCutout(modelKey) {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   padding-bottom: 0.55rem;
-  scrollbar-color: #475569 #0f172a;
-  scrollbar-width: thin;
+}
+
+/* Same treatment as the batch panel: Chromium/Safari get the arrowless
+   ::-webkit bar; the standard properties are Firefox-only, because setting
+   scrollbar-color makes Chromium drop the ::-webkit rules for Windows' arrowed bar. */
+@supports not selector(::-webkit-scrollbar) {
+  .model-selector-nav {
+    scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+    scrollbar-width: thin;
+  }
 }
 
 .model-selector-nav::-webkit-scrollbar {
-  height: 8px;
+  height: 6px;
 }
 
 .model-selector-nav::-webkit-scrollbar-track {
-  background: #0f172a;
-  border-radius: 999px;
+  background: transparent;
 }
 
 .model-selector-nav::-webkit-scrollbar-thumb {
-  background: #475569;
+  background: rgba(148, 163, 184, 0.28);
   border-radius: 999px;
 }
 
+.model-selector-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(165, 180, 252, 0.55);
+}
+
 .model-nav-btn {
-  flex: 1 0 235px;
+  flex: 1 0 200px;
+  min-width: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  text-align: left;
   background: #0f172a;
   border: 1px solid #1e293b;
   border-radius: 10px;
@@ -555,21 +601,26 @@ function downloadCutout(modelKey) {
 }
 
 .model-nav-btn.active {
-  background: #172554;
-  border-color: #3b82f6;
+  background: rgba(99, 102, 241, 0.12);
+  border-color: #6366f1;
   color: #fff;
-  box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.16);
 }
 
 .model-nav-name {
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 650;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 .model-nav-badge {
-  font-size: 0.7rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 0.2rem 0.5rem;
+  padding: 2px 8px;
   border-radius: 9999px;
 }
 
@@ -606,8 +657,8 @@ function downloadCutout(modelKey) {
  */
 .stage-grid {
   display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+  gap: 20px;
 }
 
 @media (max-width: 1024px) {
@@ -618,19 +669,20 @@ function downloadCutout(modelKey) {
 
 @media (max-width: 767px) {
   .showcase-header {
-    align-items: stretch;
-    gap: 0.65rem;
-    padding: 0.7rem 0.8rem;
+    gap: 8px;
+    padding: 0 12px;
   }
 
   .header-left {
-    min-width: 0;
-    gap: 0.65rem;
+    gap: 8px;
   }
 
   .btn-back {
     flex-shrink: 0;
-    padding: 0.55rem;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
   }
 
   .btn-back span,
@@ -650,14 +702,13 @@ function downloadCutout(modelKey) {
   }
 
   .btn-bg-choice {
-    min-height: 32px;
-    padding: 0.35rem 0.5rem;
-    font-size: 0.72rem;
+    min-height: 30px;
+    padding: 0 9px;
   }
 
   .showcase-content {
-    padding: 0.9rem;
-    gap: 1rem;
+    padding: 14px;
+    gap: 16px;
   }
 
   .exhibit-toggle {
@@ -669,34 +720,20 @@ function downloadCutout(modelKey) {
   }
 
   .model-selector-nav {
-    margin: 0 -0.9rem;
-    padding: 0 0.9rem;
-    gap: 0.55rem;
+    margin: 0 -14px;
+    padding: 0 14px;
+    gap: 8px;
   }
 
-  .model-heading-row {
-    align-items: flex-end;
-  }
 
   .model-nav-btn {
-    flex: 0 0 150px;
-    min-height: 76px;
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
-    gap: 0.45rem;
-    padding: 0.7rem 0.8rem;
+    flex: 0 0 156px;
+    min-height: 68px;
+    padding: 10px 12px;
   }
 
   .model-nav-name {
-    font-size: 0.84rem;
-  }
-
-  .model-nav-badge {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: 13px;
   }
 
   .stage-grid {
@@ -704,7 +741,7 @@ function downloadCutout(modelKey) {
   }
 
   .comparison-section {
-    padding-top: 1rem;
+    padding-top: 16px;
   }
 }
 

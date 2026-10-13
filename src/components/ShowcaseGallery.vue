@@ -139,8 +139,8 @@ const emit = defineEmits(['select'])
 }
 
 .gallery-card.highlight {
-  border-color: #3b82f6;
-  box-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
+  border-color: #6366f1;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.18);
 }
 
 .gcard-header {

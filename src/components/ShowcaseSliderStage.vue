@@ -168,8 +168,21 @@ const sliderPos = defineModel({ type: Number, required: true })
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
   color: #e2e8f0;
   font-weight: 500;
+}
+
+.card-bar-left span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-bar-right {
+  flex-shrink: 0;
+  padding-left: 12px;
+  white-space: nowrap;
 }
 
 .slider-stage-viewport {
