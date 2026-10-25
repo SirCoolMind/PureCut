@@ -52,12 +52,13 @@ function handleModelChange(event) {
 
 <template>
   <div class="model-status-bar">
-    <div class="model-picker-wrapper" data-tutorial-id="model">
+    <div class="model-picker-wrapper" data-tutorial-id="model" title="Switch AI model if you need a different cutout result">
       <select 
         class="model-picker-select" 
         :value="selectedModel"
         :disabled="isProcessing || isPreloading"
         @change="handleModelChange"
+        title="Switch AI model if you need a different cutout result"
       >
         <option v-for="model in activeModelOptions" :key="model.id" :value="model.id">
           {{ model.name }} ({{ model.size }})

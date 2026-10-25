@@ -23,7 +23,7 @@
  * dropped rather than carried a third time. The showcase modal they were once
  * wired to is reachable from the navbar's Model Lab button.
  */
-import { ShieldCheck, UploadCloud } from 'lucide-vue-next'
+import { ShieldCheck, UploadCloud, Cpu } from 'lucide-vue-next'
 
 defineProps({
   /** Function ref that hands the file input element back to `useImageInput`. */
@@ -47,11 +47,11 @@ defineEmits(['browse', 'drop', 'select', 'load-sample'])
     </div>
 
     <h1 class="hero-title">
-      Cutout anything.<br />
-      <span class="gradient-text">Zero data sent to servers.</span>
+      Remove background on images<br />
+      <span class="gradient-text">Zero data sent to server</span>
     </h1>
     <p class="hero-subtitle">
-      Next-gen background removal powered by BRIA RMBG-1.4. Handles tough hair, camouflaged clothing, and metallic reflections.
+      Lightweight background removal in your browser that does the job quite well. Go try it.
     </p>
 
     <!-- Dropzone Card -->
@@ -99,6 +99,12 @@ defineEmits(['browse', 'drop', 'select', 'load-sample'])
         </span>
         <span class="sample-try-go">Run</span>
       </button>
+    </div>
+
+    <!-- Hardware performance disclaimer -->
+    <div class="device-disclaimer">
+      <Cpu :size="13" class="disclaimer-icon" />
+      <span>Runs 100% locally on your device. Processing speed depends on your hardware performance.</span>
     </div>
   </section>
 </template>
@@ -302,6 +308,22 @@ kbd {
 .btn-cta:hover {
   opacity: 0.95;
   transform: translateY(-1px);
+}
+
+.device-disclaimer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 16px;
+  font-size: 11.5px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.disclaimer-icon {
+  color: #818cf8;
+  flex-shrink: 0;
 }
 
 @media (max-width: 767px) {
