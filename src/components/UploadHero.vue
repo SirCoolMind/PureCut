@@ -47,7 +47,7 @@ defineEmits(['browse', 'drop', 'select', 'load-sample'])
     </div>
 
     <h1 class="hero-title">
-      Remove background on images<br />
+      Remove backgrounds with PureCut<br />
       <span class="gradient-text">Zero data sent to server</span>
     </h1>
     <p class="hero-subtitle">

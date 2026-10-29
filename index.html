@@ -14,43 +14,71 @@
     <meta name="description" content="PureCut by SirCoolMind: Fast, 100% private in-browser AI image background removal powered by WebGPU and ONNX. No server uploads, no accounts, no watermarks." />
     <meta name="author" content="SirCoolMind" />
     <meta name="keywords" content="PureCut, SirCoolMind, AI background remover, background removal, client-side background removal, WebGPU image editor, free background remover" />
-    <link rel="canonical" href="https://sircoolmind.github.io/PureCut/" />
+    <link rel="canonical" href="https://purecut.hafizr.com/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://sircoolmind.github.io/PureCut/" />
+    <meta property="og:url" content="https://purecut.hafizr.com/" />
     <meta property="og:title" content="PureCut by SirCoolMind — In-Browser AI Background Remover" />
     <meta property="og:description" content="100% private in-browser AI image background removal powered by WebGPU. No server uploads, no accounts, no watermarks." />
-    <meta property="og:image" content="https://sircoolmind.github.io/PureCut/purecut-icon.png" />
+    <meta property="og:image" content="https://purecut.hafizr.com/purecut-icon.png" />
 
     <!-- Twitter Card -->
     <meta property="twitter:card" content="summary" />
-    <meta property="twitter:url" content="https://sircoolmind.github.io/PureCut/" />
+    <meta property="twitter:url" content="https://purecut.hafizr.com/" />
     <meta property="twitter:title" content="PureCut by SirCoolMind — In-Browser AI Background Remover" />
     <meta property="twitter:description" content="100% private in-browser AI image background removal. Free and open source." />
-    <meta property="twitter:image" content="https://sircoolmind.github.io/PureCut/purecut-icon.png" />
+    <meta property="twitter:image" content="https://purecut.hafizr.com/purecut-icon.png" />
 
     <!-- Structured Data (JSON-LD) for Search Engines -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "PureCut",
-      "alternateName": "PureCut by SirCoolMind",
-      "url": "https://sircoolmind.github.io/PureCut/",
-      "author": {
-        "@type": "Person",
-        "name": "SirCoolMind",
-        "url": "https://github.com/SirCoolMind"
-      },
-      "description": "Fast, 100% private in-browser AI image background removal powered by WebGPU. No server uploads, no watermarks.",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://purecut.hafizr.com/#website",
+          "name": "PureCut",
+          "alternateName": ["PureCut by SirCoolMind", "PureCut AI Background Remover"],
+          "url": "https://purecut.hafizr.com/",
+          "publisher": { "@id": "https://hafizr.com/#person" }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://purecut.hafizr.com/#app",
+          "name": "PureCut",
+          "alternateName": "PureCut by SirCoolMind",
+          "url": "https://purecut.hafizr.com/",
+          "image": "https://purecut.hafizr.com/purecut-icon.png",
+          "description": "Free, private AI image background remover that runs entirely in your browser on WebGPU or WASM. No server uploads, no accounts, no watermarks.",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires a modern browser with WebAssembly; WebGPU recommended.",
+          "isAccessibleForFree": true,
+          "featureList": [
+            "AI background removal in the browser",
+            "Batch background removal with ZIP download",
+            "Brush, lasso, rectangle and magic wand refinement",
+            "Custom background and PNG/JPG export",
+            "Installable PWA that works offline"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "author": { "@id": "https://hafizr.com/#person" },
+          "sameAs": ["https://github.com/SirCoolMind/PureCut"]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://hafizr.com/#person",
+          "name": "Hafiz Ruslan",
+          "alternateName": "SirCoolMind",
+          "url": "https://hafizr.com/",
+          "sameAs": ["https://github.com/SirCoolMind"]
+        }
+      ]
     }
     </script>
 
@@ -63,9 +91,29 @@
         } catch (e) {}
       })();
     </script>
+    <!-- Styles for the static splash inside #app. Vue replaces it on mount, so
+         crawlers and no-JS visitors still get readable text about PureCut. -->
+    <style>
+      .pc-static { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 100%; padding: 24px; text-align: center; background: #080c14; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .pc-static h1 { margin: 0; font-size: 28px; }
+      .pc-static p { margin: 0; max-width: 520px; color: #94a3b8; font-size: 15px; line-height: 1.5; }
+      .pc-static ul { margin: 4px 0 0; padding: 0; max-width: 520px; list-style: none; color: #64748b; font-size: 13px; line-height: 1.7; }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <main class="pc-static">
+        <h1>PureCut: free AI background remover</h1>
+        <p>Remove the background from any photo right in your browser. PureCut runs the AI model on your own device with WebGPU or WASM, so your images are never uploaded. No account, no watermark.</p>
+        <ul>
+          <li>Remove backgrounds from one photo or a whole batch, then save each PNG or download a ZIP.</li>
+          <li>Refine edges with brush, lasso, rectangle and magic wand tools.</li>
+          <li>Swap in a custom background and export as PNG or JPG.</li>
+          <li>Install it as an app and keep using it offline.</li>
+        </ul>
+        <noscript><p>PureCut needs JavaScript to run the background remover.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
