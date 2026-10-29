@@ -35,7 +35,7 @@ import TuningSidebar from './components/TuningSidebar.vue'
 import Navbar from './components/Navbar.vue'
 import CanvasViewport from './components/CanvasViewport.vue'
 import TutorialOverlay from './components/TutorialOverlay.vue'
-import BatchPanel from './components/BatchPanel.vue'
+import BatchView from './components/BatchView.vue'
 
 // Lazy-loaded modals for optimal initial bundle size and instantaneous first load
 const InfoModal = defineAsyncComponent(() => import('./components/InfoModal.vue'))
@@ -152,7 +152,7 @@ const {
 })
 
 const { backgroundUrl, compositeUrl, setBackgroundFile, clearBackground } = useCustomBackground({ resultBlob })
-const { batch, runBatch, cancelBatch, closeBatch, downloadZip } =
+const { batch, canShareFiles, runBatch, cancelBatch, closeBatch, downloadZip, downloadItem, shareAll } =
   useBatch({ selectedModel, selectedDevice, currentModelMeta, ttaFlipFusion, cachedModels, tuning })
 
 const {
@@ -527,7 +527,7 @@ onUnmounted(() => {
       @confirm="confirmModelRerun"
     />
 
-    <BatchPanel :batch="batch" :current-model-meta="currentModelMeta" @close="closeBatch" @cancel="cancelBatch" @download="downloadZip" />
+    <BatchView :batch="batch" :current-model-meta="currentModelMeta" :can-share="canShareFiles" @close="closeBatch" @cancel="cancelBatch" @download="downloadZip" @download-item="downloadItem" @share="shareAll" @new-batch="runBatch" />
 
     <ReplaceImagePrompt
       :show="showReplaceImagePrompt"

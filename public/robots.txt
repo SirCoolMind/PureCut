@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sircoolmind.github.io/PureCut/sitemap.xml
+Sitemap: https://purecut.hafizr.com/sitemap.xml

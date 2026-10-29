@@ -39,7 +39,7 @@ PureCut is a private, client-side AI tool for removing image backgrounds directl
   - File picker dialog.
   - **Clipboard Paste**: Press `Ctrl + V` (or `⌘ + V` on Mac) to paste images directly.
   - **Sample photo**: one click runs a real cutout, and a guided tutorial walks through the studio.
-- **📦 Batch Processing → ZIP**: Select or drop several photos at once. Each one is cut out with the selected model and your current tuning, and every PNG arrives in a single ZIP. The open workspace is left untouched, failed files are listed with their error, and *Cancel* stops after the photo in progress while still saving what finished.
+- **📦 Batch Processing → ZIP**: Select or drop several photos at once. Each one is cut out with the selected model and your current tuning, and results fill a gallery page as they finish: tap one to see it large with a before/after slider, save PNGs one by one (or *Share all* on phones), and every PNG also arrives in a single ZIP. The open workspace is left untouched, failed files are listed with their error, and *Cancel* stops after the photo in progress while still saving what finished.
 - **Interactive Split Comparison Slider**: Seamlessly inspect the original image vs. the cutout with a custom handle.
 - **Backdrop Switcher**: Preview the transparent cutout against Grid, White, Dark, Color Gradient, or **your own photo**.
 - **🖼️ Custom Background Replacement**: Choose *Image* in the backdrop switcher to place the cutout on any photo (cover-fitted, never stretched). While it is active, the download button becomes **Download with BG** and saves the flattened result as a full-resolution JPG. Remove it with the ✕ next to the button.
@@ -226,7 +226,7 @@ PureCut/
 │   ├── aiEngine.js            # Model loading, WebGPU/WASM selection, inference
 │   ├── detectionEngine.js     # Canvas side of subject detection, magic wand, outline
 │   ├── constants.js           # Version, model catalogue, changelog, roadmap
-│   ├── components/            # View layer (Navbar, StageHeader, BatchPanel, modals...)
+│   ├── components/            # View layer (Navbar, StageHeader, BatchView, modals...)
 │   ├── composables/           # State + behaviour (useProcessing, useBatch, useCustomBackground...)
 │   └── core/                  # Framework-free, unit-tested logic (maskOps, detection, zip...)
 ├── tests/

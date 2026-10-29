@@ -23,7 +23,7 @@
  * Extracted verbatim (markup + its scoped CSS) from App.vue's template during the
  * AI-context refactor; no behaviour was changed.
  */
-import { SlidersHorizontal, Wrench, Layers, Cpu } from 'lucide-vue-next'
+import { SlidersHorizontal, Wrench, Layers, Cpu, Sparkles } from 'lucide-vue-next'
 import { activeModelOptions } from '../constants.js'
 
 defineProps({
@@ -91,6 +91,25 @@ function handleModelChange(event) {
         <div class="preset-name">✂️ Deep / Cluttered BG</div>
         <div class="preset-desc">Aggressive cutoff for busy, difficult backgrounds.</div>
       </button>
+
+      <!-- Model Switch Hint (Standard Mode) -->
+      <div class="model-switch-hint">
+        <div class="hint-header">
+          <Sparkles :size="13" class="hint-icon" />
+          <span>Not satisfied with the result?</span>
+        </div>
+        <p class="hint-desc">
+          Try another AI model. Different models excel at fine hair or tricky backgrounds:
+        </p>
+        <div class="hint-picker-row">
+          <Layers :size="12" class="hint-picker-icon" />
+          <select :value="selectedModel" class="sidebar-select hint-select" @change="handleModelChange">
+            <option v-for="m in activeModelOptions" :key="m.id" :value="m.id">
+              {{ m.name }} ({{ m.size }})
+            </option>
+          </select>
+        </div>
+      </div>
     </div>
 
     <!-- Power User Sliders & Settings -->
@@ -299,6 +318,57 @@ function handleModelChange(event) {
   line-height: 1.3;
 }
 
+/* Model Switch Hint */
+.model-switch-hint {
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.hint-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #c7d2fe;
+}
+
+.hint-icon {
+  color: #818cf8;
+  flex-shrink: 0;
+}
+
+.hint-desc {
+  font-size: 10.5px;
+  color: #94a3b8;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.hint-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.hint-picker-icon {
+  color: #818cf8;
+  flex-shrink: 0;
+}
+
+.hint-select {
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+}
+
 /* Power Sliders */
 .power-container {
   display: flex;
@@ -457,6 +527,10 @@ function handleModelChange(event) {
 
   .preset-card {
     min-height: 72px;
+  }
+
+  .model-switch-hint {
+    grid-column: 1 / -1;
   }
 }
 </style>
