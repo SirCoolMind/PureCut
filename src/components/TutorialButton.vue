@@ -73,6 +73,13 @@ defineEmits(['open'])
   50% { box-shadow: 0 0 0 4px rgba(52, 211, 153, 0); }
 }
 
+/* Icon-only on tablets too, which makes room for the Feedback button. */
+@media (max-width: 1023px) {
+  .btn-tutorial-text {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .btn-tutorial {
     width: 28px;
@@ -82,10 +89,6 @@ defineEmits(['open'])
     margin: 0;
     border-radius: 7px;
     gap: 0;
-  }
-
-  .btn-tutorial-text {
-    display: none;
   }
 
   .btn-tutorial :deep(svg) {

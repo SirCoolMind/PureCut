@@ -29,7 +29,7 @@ Name: PureCut (by SirCoolMind). The existing dark slate interface with an indigo
 Sample and showcase photos with per-model results in `public/` (`giselle-*`, `winter-*`, `Example1.jpg`). No testimonials, user counts or benchmarks exist; do not invent them.
 
 ## Product Principles
-- Private by construction: nothing leaves the device, and the UI never implies otherwise.
+- Private by construction: photos never leave the device. The only thing sent is feedback the user chooses to write, and the form says what is included.
 - Results must be usable where they are made: viewable and savable on a phone without extra tools.
 - One studio, one way of working: batch and studio share models, tuning and visual language.
 - Be honest about cost: model downloads and processing speed depend on the device, and the UI says so.

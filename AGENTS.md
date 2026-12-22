@@ -8,7 +8,9 @@ specific, and stable: it is loaded into the context window on every request.
 PureCut is a **100% client-side AI background remover**. Vue 3 (`<script setup>`,
 Composition API) + Vite. Inference runs entirely in the browser via
 `@huggingface/transformers` (Transformers.js / ONNX WebGPU + WASM). There is no
-server, no API, and no backend — images never leave the device.
+server, no API, and no backend — images never leave the device. The one exception is
+the optional Feedback button, which sends only what the user types, page address and
+basic device details to Trackify.
 
 ## Commands
 
@@ -97,6 +99,7 @@ are presentational and talk back through emits only.
 | Per-tool footer controls + export actions | `components/StageFooter.vue` |
 | Presets, tuning sliders, engine selects, telemetry card | `components/TuningSidebar.vue` |
 | Guided-tour trigger + overlay, sample-image quick try | `components/TutorialButton.vue`, `components/TutorialOverlay.vue`, `composables/useTutorial.ts`, `core/tutorial.ts` |
+| Feedback button (Trackify popup, hidden without `VITE_TRACKIFY_*`) | `components/FeedbackButton.vue`, `composables/useFeedbackWidget.ts` |
 | Subject drawer | `components/SubjectsDrawer.vue` |
 | Batch mode (queue, results page, large viewer, ZIP) | `composables/useBatch.ts`, `components/BatchView.vue`, `components/BatchViewer.vue`, `core/zip.ts`; multi-file intake in `useImageInput.ts` |
 | Custom background photo + flattened JPG | `composables/useCustomBackground.ts`; picker in `StageHeader.vue`, preview layer in `CanvasViewport.vue` |

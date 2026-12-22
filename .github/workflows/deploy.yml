@@ -40,6 +40,9 @@ jobs:
         run: npm run build
         env:
           GITHUB_SHA: ${{ github.sha }}
+          # Repository variables. The Feedback button stays hidden until both are set.
+          VITE_TRACKIFY_URL: ${{ vars.TRACKIFY_URL }}
+          VITE_TRACKIFY_KEY: ${{ vars.TRACKIFY_KEY }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

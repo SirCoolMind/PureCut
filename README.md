@@ -6,7 +6,7 @@ PureCut is a private, client-side AI tool for removing image backgrounds directl
 
 ## 🌟 Key Features
 
-- **100% Private & In-Browser**: Images never leave the device. No data is sent to any server or API.
+- **100% Private & In-Browser**: Images never leave the device. Nothing is sent to a server, except feedback a user chooses to write.
 - **Curated Model Catalogue**:
   - BRIA RMBG-1.4 is the recommended default for difficult real-world photos: fine hair, clothing that camouflages with the background, complex poses, and reflections.
   - Additional browser-safe models cover salient-object, portrait, and high-quality CPU-only cutouts.
@@ -136,6 +136,15 @@ This project is pre-configured with GitHub Actions (`.github/workflows/deploy.ym
 2. In your GitHub repository, go to **Settings** > **Pages**.
 3. Under **Build and deployment** > **Source**, choose **GitHub Actions**.
 4. The workflow will automatically build and deploy PureCut to your GitHub Pages URL!
+
+### Feedback button (optional)
+The navbar's **Feedback** button opens a popup form that sends to Trackify (see `src/composables/useFeedbackWidget.ts`).
+It is hidden unless both settings exist at build time, and nothing is requested from Trackify until it is clicked.
+
+| Setting | Local (`.env.development.local`) | GitHub Pages (Settings > Secrets and variables > Actions > Variables) |
+| --- | --- | --- |
+| Trackify address (HTTPS for the live site) | `VITE_TRACKIFY_URL` | `TRACKIFY_URL` |
+| Public feedback key (`fbk_...`) | `VITE_TRACKIFY_KEY` | `TRACKIFY_KEY` |
 
 ---
 

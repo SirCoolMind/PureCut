@@ -18,6 +18,7 @@
 import { Sparkles, RotateCcw, Wrench, Monitor, Settings } from 'lucide-vue-next'
 import { appVersion } from '../constants.js'
 import { useVersionCheck } from '../composables/useVersionCheck.js'
+import FeedbackButton from './FeedbackButton.vue'
 import FontSizeButton from './FontSizeButton.vue'
 import ModelStatusBar from './ModelStatusBar.vue'
 import TutorialButton from './TutorialButton.vue'
@@ -109,6 +110,7 @@ defineEmits([
           :label="isWorkspaceOpen ? 'Tutorial 2 - Process' : 'Tutorial 1 - Front'"
           @open="$emit('open-tutorial')"
         />
+        <FeedbackButton />
       </div>
     </div>
 
@@ -469,6 +471,13 @@ defineEmits([
   }
 
   .mode-toggle-group > .btn-font-scale {
+    display: none;
+  }
+}
+
+/* Small phones: the logo alone leaves room for all four buttons beside it. */
+@media (max-width: 430px) {
+  .brand-name {
     display: none;
   }
 }

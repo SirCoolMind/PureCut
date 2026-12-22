@@ -35,7 +35,7 @@ const { deferredPrompt, isInstalled, promptInstall, platform } = useInstallPromp
     </div>
     <p class="about-desc">
       Private, client-side AI background removal studio. Images never leave your device.
-      Zero data is sent to any server. Powered by curated ONNX models running entirely in
+      Nothing is sent to a server unless you choose to send us feedback. Powered by curated ONNX models running entirely in
       your browser via WebGPU and WebAssembly.
     </p>
     <section class="project-details" aria-label="Project details">
