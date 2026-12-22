@@ -186,6 +186,7 @@ defineEmits([
 <style scoped>
 /* Navbar (Dynamic accessible height) */
 .navbar {
+  container: navbar / inline-size;
   height: var(--navbar-height, 48px);
   min-height: var(--navbar-height, 48px);
   display: flex;

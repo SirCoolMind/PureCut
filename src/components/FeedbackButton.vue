@@ -70,8 +70,9 @@ const title = computed(() =>
   color: #fbbf24;
 }
 
-/* The navbar has no room for the label on tablets. */
-@media (max-width: 1023px) {
+/* No room for the label below this. A container query, because the font-size setting
+   zooms the app and media queries do not see that. */
+@container navbar (max-width: 1359px) {
   .btn-feedback-text {
     display: none;
   }

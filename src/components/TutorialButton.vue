@@ -73,8 +73,8 @@ defineEmits(['open'])
   50% { box-shadow: 0 0 0 4px rgba(52, 211, 153, 0); }
 }
 
-/* Icon-only on tablets too, which makes room for the Feedback button. */
-@media (max-width: 1023px) {
+/* Icon-only on narrower navbars; same query as FeedbackButton.vue. */
+@container navbar (max-width: 1359px) {
   .btn-tutorial-text {
     display: none;
   }
