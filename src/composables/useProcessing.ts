@@ -30,7 +30,7 @@
  * behaviour was changed.
  */
 
-import { reactive, ref, type Ref } from 'vue'
+import { reactive, ref, watch, type Ref } from 'vue'
 import { runTransformersModel, preloadTransformersModel } from '../aiEngine.js'
 import { detectSubjects } from '../detectionEngine.js'
 import { STORAGE_KEYS, cachedModelKey } from '../core/storageKeys.js'
@@ -104,7 +104,7 @@ export function useProcessing({
 }: ProcessingDeps) {
   /** True for the whole of processImage(); drives the processing overlay. */
   const isProcessing = ref(false)
-  /** Zero during the one-second introduction, then one of the four visible UI phases. */
+  /** Zero during the short introduction, then one of the four visible UI phases. */
   const processingStep = ref(0)
   let phaseOneStartedAt = 0
   let phaseTwoStartedAt = 0
@@ -127,6 +127,18 @@ export function useProcessing({
 
   function wait(milliseconds: number) {
     return new Promise<void>((resolve) => setTimeout(resolve, milliseconds))
+  }
+
+  /** Resolves when the cutout PNG exists, so the studio never opens on the bare photo. */
+  function cutoutReady() {
+    return new Promise<void>((resolve) => {
+      if (resultUrl.value) return resolve()
+      const stop = watch(resultUrl, (url) => {
+        if (!url) return
+        stop()
+        resolve()
+      })
+    })
   }
 
   /** Transformers.js reports every model asset independently. Only the binary
@@ -213,8 +225,9 @@ export function useProcessing({
       ? 'Analyzing image with AI...'
       : `Preparing ${currentModelMeta.value.name}...`
 
-    // Keep the opening state visible long enough to establish that work began.
-    await wait(1000)
+    // One beat so the card is on screen before the work starts. Every pause in this
+    // function is time people wait for their cutout, so keep them short.
+    await wait(150)
     processingStep.value = 1
     phaseOneStartedAt = performance.now()
     phaseTwoStartedAt = 0
@@ -322,9 +335,9 @@ export function useProcessing({
 
       processingStep.value = 3
       recompositeCanvas()
-      // Refinement is lightweight, but keep its state visible instead of
-      // skipping straight from inference to the finished screen.
-      await wait(900)
+      // Keep this state visible for a moment, and until the cutout is really there: on a
+      // 12 MP photo the export takes about 1.5 s. The 5 s cap covers a failed export.
+      await Promise.all([wait(300), Promise.race([cutoutReady(), wait(5000)])])
 
       // Analyze and extract separate objects/subjects asynchronously
       setTimeout(() => {
@@ -342,7 +355,7 @@ export function useProcessing({
       if (completedSuccessfully) {
         processingStep.value = 4
         // Let people see the finished card rather than snapping straight to the studio.
-        await wait(1200)
+        await wait(400)
       }
       isProcessing.value = false
       downloadProgress.isDownloading = false

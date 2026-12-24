@@ -53,7 +53,7 @@ const statusMessage = ref('')
 const { telemetry } = useTelemetry()
 
 const selectedModel = ref('briaai/RMBG-1.4')
-const selectedDevice = ref('gpu') // 'gpu' | 'cpu'
+const selectedDevice = ref('cpu') // 'cpu' | 'gpu'. The 8-bit weights run faster on the CPU (AGENTS.md, invariant 9)
 
 const {
   cachedModels,
@@ -415,6 +415,7 @@ onUnmounted(() => {
       <ProcessingOverlay
         v-else-if="isProcessing"
         :current-step="processingStep"
+        :device="selectedDevice"
         :status-message="statusMessage"
         :download-progress="downloadProgress"
         :telemetry="telemetry"

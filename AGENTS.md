@@ -423,12 +423,19 @@ sample load and then *waits*; a second click while `isProcessing` is a no-op.
    This works only because `ref([])` is deeply reactive — do not change that
    array to `shallowRef`.
 
-9. **The WASM proxy worker is on only where WebGPU can never run.**
-   `env.backends.onnx.wasm.proxy = !CAN_USE_WEBGPU` in `aiEngine.js`. ONNX Runtime
-   reads it once per page, and the proxy rejects GPU-resident tensors, so turning
-   it on where a WebGPU session may also run is unsafe. In a production build the
-   proxy worker loads the `transformers-engine` chunk itself; that was verified
-   to work, so keep the `manualChunks` split in `vite.config.js` intact.
+9. **Models run on the CPU by default, inside ONNX Runtime's proxy worker.**
+   `selectedDevice` starts as `'cpu'` because the picker's weights are 8-bit (`q8`)
+   and ORT's WebGPU engine has no 8-bit convolution: in RMBG-1.4 all 114
+   `ConvInteger` nodes (466 of 1,639 nodes in total) go back to the CPU, with a
+   copy each way. Measured per pass on an i5-13500HX: CPU 1.5 s, WebGPU 3.0 s on
+   its Intel GPU and 2.7 s on an RTX 4050. `fp16` weights (88 MB) only help on a
+   strong GPU: 0.3 s on the RTX, 4.0 s on the Intel one. Measure before making
+   WebGPU the default again.
+   `env.backends.onnx.wasm.proxy = true` in `aiEngine.js` keeps the page responsive
+   meanwhile. ORT reads it once per page. WebGPU sessions work in the worker too,
+   but it rejects GPU-resident tensors, so never set `preferredOutputLocation`. In
+   a production build the proxy worker loads the `transformers-engine` chunk
+   itself, so keep the `manualChunks` split in `vite.config.js` intact.
 
 10. **Released pipelines are disposed only when no inference is in flight.**
    Loading a model releases every other cached one (one model resident at a time),

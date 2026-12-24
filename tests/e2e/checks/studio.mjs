@@ -28,6 +28,12 @@ export async function checkStudio(h) {
     return
   }
   console.log('\nUpload + inference (this can take a minute on first run)')
+  // Counts GPU requests: the 8-bit weights are slower on WebGPU, so a default run must not ask.
+  await page.addInitScript(() => {
+    window.__gpuRequests = 0
+    const ask = navigator.gpu?.requestAdapter?.bind(navigator.gpu)
+    if (ask) navigator.gpu.requestAdapter = (options) => (window.__gpuRequests++, ask(options))
+  })
   await page.goto(BASE_URL, { waitUntil: 'networkidle' })
   await page.locator('.dropzone-card input[type=file]').setInputFiles(FIXTURE)
   try {
@@ -52,6 +58,7 @@ export async function checkStudio(h) {
       console.log('  !! Result-dependent checks are SKIPPED, not failed.\n')
       skip('result image rendered', 'no cutout produced (model weights unavailable)')
     }
+    check('default run stays on the CPU engine', (await page.evaluate(() => window.__gpuRequests)) === 0)
     check('sidebar rendered', (await page.locator('.sidebar-column').count()) > 0)
     check('stage footer rendered', (await page.locator('.stage-footer').count()) > 0)
     await checkVisible('.zoom-floating-toolbar', 'zoom toolbar rendered')

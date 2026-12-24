@@ -28,7 +28,7 @@ PureCut is a private, client-side AI tool for removing image backgrounds directl
 - **Tinkering & Settings (Standard vs Power User)**:
   - **Standard Mode**: One-click quick presets (*Balanced*, *Fine Hair & Fur*, *Clean Product*, *Deep Background*).
   - **Power User Mode**: Real-time canvas sliders (Alpha Cutoff Sensitivity, Edge Feather Softness, Edge Shift Trim, De-fringe Color Spill).
-  - **Hardware Accelerator**: WebGPU (Hardware GPU) vs CPU (WASM SIMD Multi-threaded).
+  - **Engine**: CPU (WASM SIMD Multi-threaded, the default and the fastest for these models) or WebGPU (Hardware GPU).
 - **Live Hardware Telemetry & Resource Monitor**:
   - Measures execution duration in seconds and milliseconds.
   - Measures RAM heap allocation delta and total memory during inference.
@@ -45,7 +45,7 @@ PureCut is a private, client-side AI tool for removing image backgrounds directl
 - **🖼️ Custom Background Replacement**: Choose *Image* in the backdrop switcher to place the cutout on any photo (cover-fitted, never stretched). While it is active, the download button becomes **Download with BG** and saves the flattened result as a full-resolution JPG. Remove it with the ✕ next to the button.
 - **High-Resolution PNG Download & Clipboard Copy**: Full-resolution PNG download and 1-click clipboard export.
 - **📲 Installable App (PWA)**: Install PureCut from the browser to get its own window and icon. Once installed and a model is downloaded, it opens and works without an internet connection. See [Install PureCut as an app](#-install-purecut-as-an-app).
-- **Responsive on every browser**: On browsers without WebGPU (Safari, iOS), inference runs in a background worker so the interface never freezes.
+- **Responsive on every browser**: Inference runs in a background worker, so the interface never freezes.
 
 ---
 
@@ -162,14 +162,15 @@ first use and are cached in browser storage for later use.
 
 | Model | Download | Execution | Intended use |
 | --- | ---: | --- | --- |
-| `briaai/RMBG-1.4` | 43 MB | WebGPU when available; WASM fallback | **Recommended default.** Difficult clothing, hair, reflections, and complex poses. |
-| `onnx-community/ISNet-ONNX` | 42 MB | WebGPU when available; WASM fallback | High-precision salient-object cutouts. |
-| `Xenova/modnet` | 20 MB | WebGPU when available; WASM fallback | Fast portrait matting. |
+| `briaai/RMBG-1.4` | 43 MB | CPU WASM; WebGPU optional | **Recommended default.** Difficult clothing, hair, reflections, and complex poses. |
+| `onnx-community/ISNet-ONNX` | 42 MB | CPU WASM; WebGPU optional | High-precision salient-object cutouts. |
+| `Xenova/modnet` | 20 MB | CPU WASM; WebGPU optional | Fast portrait matting. |
 | `onnx-community/BiRefNet_512x512-ONNX` | 473 MB | CPU WASM only | Highest-quality browser option; slow and a large download. |
 
-The browser selects WebGPU where the model graph supports it and falls back to multi-threaded
-WASM where needed. Actual timing depends on the device, image, browser memory budget, and whether
-the model is already cached.
+Models run on the CPU (multi-threaded WASM) by default: the weights are 8-bit, and the WebGPU
+engine hands 8-bit convolutions back to the CPU, which makes it slower. You can still choose WebGPU
+in Power User mode; it falls back to WASM where a model needs it. Actual timing depends on the
+device, image, browser memory budget, and whether the model is already cached.
 
 ### Browser studio — retained but inactive models
 

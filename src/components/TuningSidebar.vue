@@ -200,8 +200,8 @@ function handleModelChange(event) {
         <div class="engine-row">
           <label><Cpu :size="12" /> Engine:</label>
           <select :value="selectedDevice" class="sidebar-select" @change="$emit('device-change', $event.target.value)">
+            <option value="cpu">CPU (Recommended)</option>
             <option value="gpu">WebGPU (Hardware GPU)</option>
-            <option value="cpu">CPU (WASM Multi-thread)</option>
           </select>
         </div>
       </div>
