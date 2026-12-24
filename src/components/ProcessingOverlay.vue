@@ -1,12 +1,14 @@
 <script setup>
 /** Presentational processing card driven by useProcessing's explicit phase. */
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { Check, Cpu, HardDrive } from 'lucide-vue-next'
 import scissorGif from '../assets/scissor-colored-fill.gif'
 import { CAN_USE_WEBGPU } from '../core/platform'
 
 const props = defineProps({
   currentStep: { type: Number, default: 0 },
+  /** 'cpu' | 'gpu', the engine chosen for this run. */
+  device: { type: String, default: 'cpu' },
   statusMessage: { type: String, default: '' },
   downloadProgress: { type: Object, required: true },
   telemetry: { type: Object, required: true }
@@ -14,7 +16,7 @@ const props = defineProps({
 
 const steps = ['Analyzing Image', 'Segmenting Subject', 'Refining Edges', 'Finalizing Output']
 const scissorIcon = scissorGif
-const runtimeLabel = ref(CAN_USE_WEBGPU ? 'WebGPU' : 'CPU (WASM)')
+const runtimeLabel = computed(() => (props.device === 'gpu' && CAN_USE_WEBGPU ? 'WebGPU' : 'CPU WASM'))
 const visibleStep = computed(() => Math.max(1, props.currentStep))
 // Grid items are centered in four equal columns (12.5%, 37.5%, 62.5%, 87.5%),
 // so progress targets those centers rather than the track's two outer edges.
