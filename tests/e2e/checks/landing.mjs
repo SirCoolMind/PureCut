@@ -20,6 +20,17 @@ export async function checkLanding(h) {
   (await page.locator('.model-picker-select option').count()) === 4,
   `found ${await page.locator('.model-picker-select option').count()}`
   )
+  // Icon only, so its name has to come from the label.
+  const clearCache = page.locator('.btn-clear-cache')
+  check(
+    'clear-cache button is an icon without text',
+    (await clearCache.innerText()).trim() === '' && (await clearCache.locator('svg').count()) === 1,
+    `text was "${(await clearCache.innerText()).trim()}"`
+  )
+  check(
+    'clear-cache button has an accessible name',
+    (await page.getByRole('button', { name: 'Clear downloaded AI models' }).count()) === 1
+  )
   await checkVisible('.hero-section', 'hero/dropzone view rendered')
   await checkVisible('.dropzone-card', 'dropzone card rendered')
   await shoot(page, '01-hero')

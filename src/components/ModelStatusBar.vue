@@ -92,11 +92,12 @@ function handleModelChange(event) {
       <button
         class="btn-clear-cache"
         :disabled="isClearingCache || isProcessing"
+        :aria-busy="isClearingCache"
         @click="$emit('clear-cache')"
-        title="Clear downloaded AI models & storage cache"
+        aria-label="Clear downloaded AI models"
+        :title="isClearingCache ? 'Clearing downloaded AI models...' : 'Clear downloaded AI models & storage cache'"
       >
-        <Trash2 :size="11" :class="{ spin: isClearingCache }" />
-        {{ isClearingCache ? 'Clearing...' : 'Clear' }}
+        <component :is="isClearingCache ? RefreshCw : Trash2" :size="12" :class="{ spin: isClearingCache }" />
       </button>
     </div>
   </div>
@@ -145,10 +146,15 @@ function handleModelChange(event) {
   position: relative;
   display: flex;
   align-items: center;
+  /* The picker gives way when space is short, so the storage pill does not slide
+     under the buttons on the right. */
+  min-width: 0;
 }
 
 .model-picker-select {
   appearance: none;
+  min-width: 48px;
+  text-overflow: ellipsis;
   background: rgba(255, 255, 255, 0.08);
   color: #e2e8f0;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -257,25 +263,41 @@ function handleModelChange(event) {
   margin-left: 2px;
 }
 
+/* Quiet until you reach for it: a rarely used, destructive action must not be the
+   loudest thing in the bar, so the red only appears on hover or keyboard focus. */
 .btn-clear-cache {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  background: rgba(239, 68, 68, 0.15);
-  color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  padding: 1px 6px;
-  border-radius: 9999px;
-  font-size: 10px;
-  font-weight: 600;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: -4px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border: none;
+  border-radius: 50%;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
-.btn-clear-cache:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.3);
-  color: #fee2e2;
-  border-color: rgba(239, 68, 68, 0.5);
+/* The icon is small, so the clickable area reaches past it (26px). */
+.btn-clear-cache::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.btn-clear-cache:hover:not(:disabled),
+.btn-clear-cache:focus-visible {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.btn-clear-cache:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 1px;
 }
 
 .btn-clear-cache:disabled {

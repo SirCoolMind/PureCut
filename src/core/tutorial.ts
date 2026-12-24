@@ -60,7 +60,7 @@ export const TUTORIAL_STEPS: readonly TutorialStep[] = [
     stage: 'landing',
     title: 'Preload or clear the cache',
     body:
-      'Preload downloads the selected weights ahead of time. The storage pill shows how much is cached, and Clear frees it again.'
+      'Preload downloads the selected weights ahead of time. The storage pill shows how much is cached, and its bin icon frees it again.'
   },
   {
     id: 'font-size',
